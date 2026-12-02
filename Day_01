@@ -1,0 +1,21 @@
+input = "Day01_Input_A"
+#input = "Example.txt"
+with open(input,"r") as file:
+  c = file.read()
+  c = c.split('\n')
+  c =[int(x) for x in c]
+  c.sort()
+  value = c[0]
+  counter = 0
+  x = []
+  for i in c:
+    if value == i:
+      counter += 1
+    else:
+      x.append((counter, value))
+      value = i
+      counter = 1
+  x.sort()
+  #x = x[-3:]
+  x=x[:3]
+  print(x[0][1]*x[1][1]*x[2][1])
